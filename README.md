@@ -1,13 +1,12 @@
-# ASTRA
-
+# NexusPanel
 **AI-Powered Technical Interview Simulation & Assessment Platform**  
 **PSWB01 — Web Based Selector–Applicant Simulation Software**
 
-> ASTRA is an academic/hackathon prototype inspired by the PSWB01 problem statement. It is not an official DRDO/RAC software system.
+> NexusPanel is an academic/hackathon prototype inspired by the PSWB01 problem statement. It is not an official DRDO/RAC software system.
 
 ## Overview
 
-ASTRA demonstrates a structured selector-applicant simulation rather than an open-ended chatbot. Candidates configure a technical assessment, receive questions mapped to their discipline and available resume evidence, submit written or browser-transcribed answers, and receive a transparent rubric-based report. Administrators can inspect candidates, sessions, question relevance, responses, evaluation feedback, and monitoring events.
+NexusPanel demonstrates a structured selector-applicant simulation rather than an open-ended chatbot. Candidates configure a technical assessment, receive questions mapped to their discipline and available resume evidence, submit written or browser-transcribed answers, and receive a transparent rubric-based report. Administrators can inspect candidates, sessions, question relevance, responses, evaluation feedback, and monitoring events.
 
 ## Implemented Features
 
@@ -37,7 +36,7 @@ ASTRA demonstrates a structured selector-applicant simulation rather than an ope
 
 ## Local Setup
 
-1. Copy `.env.example` to `server/.env` and set a strong `JWT_SECRET`. Set `MONGO_URI` for MongoDB; omit it to use the Git-ignored local JSON demo store at `server/.data/astra-demo-store.json`. Set `GEMINI_API_KEY` only on the server when available.
+1. Copy `.env.example` to `server/.env` and set a strong `JWT_SECRET`. Set `MONGO_URI` for MongoDB; omit it to use the Git-ignored local JSON demo store at `server/.data/NexusPanel-demo-store.json`. Set `GEMINI_API_KEY` only on the server when available.
 2. Install workspace dependencies from the project root:
 
    ```sh
@@ -52,7 +51,7 @@ ASTRA demonstrates a structured selector-applicant simulation rather than an ope
 
 4. Open `http://localhost:5173`. The API listens on `http://localhost:5000`; health status is available at `/api/health`.
 
-The browser API URL may be overridden with `VITE_API_URL` in `client/.env`. The server can also be started separately with `npm run dev --workspace astra-server`; run the client with `npm run dev --workspace client`. If MongoDB is configured but unreachable at startup, the API logs the connection problem and falls back to the local ignored demo store.
+The browser API URL may be overridden with `VITE_API_URL` in `client/.env`. The server can also be started separately with `npm run dev --workspace NexusPanel-server`; run the client with `npm run dev --workspace client`. If MongoDB is configured but unreachable at startup, the API logs the connection problem and falls back to the local ignored demo store.
 
 ## Docker Setup
 
@@ -157,7 +156,7 @@ All routes are prefixed with `/api`. Protected routes use `Authorization: Bearer
 - [ ] Set `MONGO_URI` for MongoDB database cluster (or leave empty to use local demo store).
 - [ ] Set `GEMINI_API_KEY` in server environment (optional; if absent, deterministic rubric fallback evaluator executes).
 - [ ] Set `CLIENT_URL` in server environment to the deployed frontend domain.
-- [ ] Set `VITE_API_URL` during frontend build to point to deployed API URL (`https://api.astra.example.com/api`).
+- [ ] Set `VITE_API_URL` during frontend build to point to deployed API URL (`https://api.NexusPanel.example.com/api`).
 - [ ] Verify CORS allowed origins match deployed frontend URL.
 
 ### Environment Variable Matrix
@@ -168,12 +167,12 @@ All routes are prefixed with `/api`. Protected routes use `Authorization: Bearer
 | `JWT_SECRET` | Server | Required | Secret key for signing candidate/admin JWTs. |
 | `GEMINI_API_KEY` | Server | Optional | Google Gemini API key for AI evaluation. |
 | `GEMINI_MODEL` | Server | Optional | Model identifier (default `gemini-2.0-flash`). |
-| `CLIENT_URL` | Server | Required in Prod | Allowed frontend origin for CORS (e.g. `https://astra.example.com`). |
-| `VITE_API_URL` | Client Build | Required in Prod | API base URL for Vite frontend build (`https://api.astra.example.com/api`). |
+| `CLIENT_URL` | Server | Required in Prod | Allowed frontend origin for CORS (e.g. `https://NexusPanel.example.com`). |
+| `VITE_API_URL` | Client Build | Required in Prod | API base URL for Vite frontend build (`https://api.NexusPanel.example.com/api`). |
 
 ### Recommended Deployment Architecture
 - **Frontend**: Static host (Vercel / Netlify / AWS S3 + CloudFront / Nginx) using `client/dist`.
 - **Backend**: Container or Node PaaS (Render / Railway / Heroku / AWS App Runner / Docker) using `server/`.
 - **Database**: MongoDB Atlas or self-hosted MongoDB 7+ (or embedded JSON fallback for single-instance demo mode).
 
-> **Disclaimer**: ASTRA is an academic/hackathon prototype software system inspired by problem statement PSWB01. It is not an official DRDO or RAC system and does not make official recruitment or selection decisions.
+> **Disclaimer**: NexusPanel is an academic/hackathon prototype software system inspired by problem statement PSWB01. It is not an official DRDO or RAC system and does not make official recruitment or selection decisions.
