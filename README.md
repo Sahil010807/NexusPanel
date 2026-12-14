@@ -1,4 +1,4 @@
-# Ney
+# NexusPanel
 
 **AI-Powered Technical Interview Simulation & Assessment Platform**  
 **PSWB01 — Web Based Selector–Applicant Simulation Software**
